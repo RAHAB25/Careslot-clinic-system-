@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { SpecialtiesModule } from './specialties/specialties.module';
 import { ProvidersModule } from './providers/providers.module';
 import { AppointmentsModule } from './appointments/appointments.module';
+import { StatsModule } from './stats/stats.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { AppointmentsModule } from './appointments/appointments.module';
     SpecialtiesModule,
     ProvidersModule,
     AppointmentsModule,
+    StatsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

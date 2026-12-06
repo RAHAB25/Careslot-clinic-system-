@@ -183,6 +183,14 @@ export class AppointmentsService {
       );
     }
 
+        const finishing =
+      dto.status === AppointmentStatus.COMPLETED || dto.status === AppointmentStatus.NO_SHOW;
+    if (finishing && appointment.startTime.getTime() > Date.now()) {
+      throw new BadRequestException(
+        'An appointment can only be marked completed or no-show after it starts',
+      );
+    }
+
     return this.prisma.appointment.update({
       where: { id },
       data: { status: dto.status },

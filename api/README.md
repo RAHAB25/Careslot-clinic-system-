@@ -13,6 +13,10 @@ to reach and reduces wasted capacity by tracking no-shows.
 - See real open appointment slots for any date, shown in the clinic's time zone
 - Book and cancel appointments, with protection against double-booking
 - Role-based accounts: patient, provider and admin
+- Provider schedule with confirm, complete, no-show and cancel actions
+- Providers edit their weekly hours, and open slots update immediately
+- Admin appointments table with filters by date, status and provider
+- **Advanced feature: analytics dashboard** with appointments per day, busiest hours, bookings by specialty and the no-show rate
 
 ## Tech stack
 NestJS, Prisma, PostgreSQL, React, TypeScript, JWT authentication
@@ -48,3 +52,15 @@ NestJS, Prisma, PostgreSQL, React, TypeScript, JWT authentication
   completed / no-show; cancellation allowed before completion), and finished
   appointments are final.
 - **Appointment responses include names only**, never emails or password hashes.
+- **The dashboard is computed from appointments, not stored.** Statistics are
+  calculated on request by a pure, unit-tested function, so they can never
+  drift out of sync with the data. Cancelled appointments count in the outcome
+  totals but not in activity charts, because they did not use clinic time.
+- **No-show rate = no-shows ÷ (completed + no-shows).** Upcoming and cancelled
+  appointments are excluded, so the rate only reflects visits that actually happened.
+
+## Demo data
+All data is fake. To fill the dashboard with realistic demo appointments:
+`cd api && npx prisma db seed && npx ts-node prisma/seed-demo.ts`
+Demo accounts (password `Password123`): admin@careslot.test,
+grace@careslot.test (provider), patient@careslot.test.

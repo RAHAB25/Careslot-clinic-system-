@@ -52,3 +52,20 @@ export interface Appointment {
   provider: { id: number; specialty: Specialty; user: { id: number; name: string } }
   patient: { id: number; name: string }
 }
+
+export interface AvailabilityWindow {
+  id: number
+  dayOfWeek: number
+  startTime: string
+  endTime: string
+}
+
+export interface Stats {
+  days: number
+  total: number
+  byStatus: Record<AppointmentStatus, number>
+  noShowRate: number | null
+  perDay: { date: string; count: number }[]
+  bySpecialty: { name: string; count: number }[]
+  byHour: { hour: number; count: number }[]
+}

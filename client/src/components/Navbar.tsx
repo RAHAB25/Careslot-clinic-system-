@@ -17,7 +17,23 @@ export default function Navbar() {
       </Link>
       <nav className="nav-links">
         <NavLink to="/">Find a doctor</NavLink>
-        {user?.role === 'PATIENT' && <NavLink to="/appointments">My appointments</NavLink>}
+
+                {user?.role === 'PATIENT' && <NavLink to="/appointments">My appointments</NavLink>}
+        {user?.role === 'PROVIDER' && (
+          <>
+            <NavLink to="/schedule">Schedule</NavLink>
+            <NavLink to="/availability">My hours</NavLink>
+          </>
+        )}
+        {user?.role === 'ADMIN' && (
+          <>
+            <NavLink to="/admin" end>
+              Dashboard
+            </NavLink>
+            <NavLink to="/admin/appointments">Appointments</NavLink>
+          </>
+        )}
+        
         {user ? (
           <>
             <span className="muted">Hi, {user.name}</span>
