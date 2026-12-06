@@ -9,7 +9,10 @@ to reach and reduces wasted capacity by tracking no-shows.
 > All data in the live demo is fake. Do not enter real personal or medical information.
 
 ## Features
-- (fill in as you build)
+- Browse providers with a specialty filter and debounced name search
+- See real open appointment slots for any date, shown in the clinic's time zone
+- Book and cancel appointments, with protection against double-booking
+- Role-based accounts: patient, provider and admin
 
 ## Tech stack
 NestJS, Prisma, PostgreSQL, React, TypeScript, JWT authentication

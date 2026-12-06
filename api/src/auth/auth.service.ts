@@ -28,8 +28,9 @@ export class AuthService {
     return this.signToken(user);
   }
 
-  private async signToken(user: { id: number; role: Role }) {
+    private async signToken(user: { id: number; name: string; role: Role }) {
     const access_token = await this.jwt.signAsync({ sub: user.id, role: user.role });
-    return { access_token };
+    return { access_token, user: { id: user.id, name: user.name, role: user.role } };
   }
+
 }
