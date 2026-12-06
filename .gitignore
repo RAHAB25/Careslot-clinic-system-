@@ -4,3 +4,7 @@ dist/
 .env.*
 !.env.example
 !.env.test.example
+
+coverage/
+*.log
+.DS_Store
